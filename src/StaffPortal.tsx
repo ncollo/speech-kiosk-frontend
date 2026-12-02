@@ -801,7 +801,10 @@ export default function StaffPortal({ defaultRole = 'nurse' }: { defaultRole?: R
         {/* Center Role Toggle */}
         <div className="hidden md:flex items-center p-1 rounded-full bg-canvas border border-line text-[13px]">
           <button
-            onClick={() => setCurrentRole('nurse')}
+            onClick={() => {
+              setCurrentRole('nurse')
+              window.location.hash = '#/staff'
+            }}
             className={`h-8 px-4 rounded-full font-bold transition-colors flex items-center gap-1.5 ${
               currentRole === 'nurse' ? 'bg-navy text-canvas' : 'text-slate hover:text-navy'
             }`}
@@ -814,6 +817,7 @@ export default function StaffPortal({ defaultRole = 'nurse' }: { defaultRole?: R
                 setSyncError('Only Hospital Administrators (e.g. ADMIN-001, PIN 9900) can modify staff accounts.')
               }
               setCurrentRole('admin')
+              window.location.hash = '#/admin'
             }}
             className={`h-8 px-4 rounded-full font-bold transition-colors flex items-center gap-1.5 ${
               currentRole === 'admin' ? 'bg-navy text-canvas' : 'text-slate hover:text-navy'
