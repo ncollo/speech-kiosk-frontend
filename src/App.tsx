@@ -100,9 +100,12 @@ export default function App() {
                 <a key={l} href={h} className="h-9 px-4 rounded-full grid place-items-center hover:bg-canvas/20 transition-colors">{l}</a>
               ))}
             </div>
-            <div className="hidden sm:flex items-center gap-3">
+            <div className="hidden sm:flex items-center gap-2.5">
               <a href="#/staff" className="h-10 px-4 rounded-full bg-canvas/15 hover:bg-canvas/25 text-canvas text-[13px] font-medium inline-flex items-center gap-1.5 backdrop-blur-md border border-canvas/20 transition-colors">
                 <Lock size={14} /> Staff Login
+              </a>
+              <a href="#/admin" className="h-10 px-4 rounded-full bg-canvas/10 hover:bg-canvas/20 text-canvas text-[13px] font-medium inline-flex items-center gap-1.5 backdrop-blur-md border border-canvas/20 transition-colors">
+                <ShieldCheck size={14} /> Admin
               </a>
               <a href="#/kiosk" className="h-10 px-5 rounded-full bg-accent hover:bg-brand text-canvas text-[14px] font-medium grid place-items-center transition-colors shadow-sm">
                 Launch Kiosk
@@ -157,6 +160,13 @@ export default function App() {
                   className="w-full h-11 rounded-full bg-canvas/15 text-canvas font-medium flex items-center justify-center gap-2 text-[14px]"
                 >
                   <Lock size={15} /> Staff & Clinician Portal
+                </a>
+                <a
+                  href="#/admin"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full h-11 rounded-full bg-canvas/10 text-canvas font-medium flex items-center justify-center gap-2 text-[14px]"
+                >
+                  <ShieldCheck size={15} /> Admin Dashboard
                 </a>
               </div>
             </div>
