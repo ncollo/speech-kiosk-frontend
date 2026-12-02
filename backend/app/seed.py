@@ -22,7 +22,7 @@ from app.security import hash_pin
 
 log = logging.getLogger("clearcaption.seed")
 
-SCHEMA_VERSION = "4"
+SCHEMA_VERSION = "5"
 
 # Demo PINs per role (each user can be given a new PIN by an administrator).
 ROLE_PINS = {
@@ -272,6 +272,30 @@ def _seed(db: Session) -> None:
             )
         )
 
+    # Real human-recorded Kenyan Sign Language (KSL) YouTube instructional videos mapped by clinical topic
+    ksl_video_map = {
+        "KSL-01": "https://www.youtube.com/watch?v=CrUk8oOPUKM",  # KSL Greetings (Naomi J Sang)
+        "KSL-02": "https://www.youtube.com/watch?v=rFcZlYmQ1tI",  # KSL Health Terms (KSL Learning Hub)
+        "KSL-03": "https://www.youtube.com/watch?v=rFcZlYmQ1tI",  # KSL Health Terms (pain & body)
+        "KSL-04": "https://www.youtube.com/watch?v=rFcZlYmQ1tI",  # KSL Health Terms (symptom duration)
+        "KSL-05": "https://www.youtube.com/watch?v=DIxmpWYlq5k",  # KSL Diseases/Illnesses (chest/heart)
+        "KSL-06": "https://www.youtube.com/watch?v=DIxmpWYlq5k",  # KSL Diseases/Illnesses (asthma/breathing)
+        "KSL-07": "https://www.youtube.com/watch?v=DIxmpWYlq5k",  # KSL Diseases/Illnesses (fever/malaria)
+        "KSL-08": "https://www.youtube.com/watch?v=wOz8tnHZhfo",  # KSL Medicine & Health (allergies)
+        "KSL-09": "https://www.youtube.com/watch?v=wOz8tnHZhfo",  # KSL Medicine & Health (medications)
+        "KSL-10": "https://www.youtube.com/watch?v=DIxmpWYlq5k",  # KSL Diseases/Illnesses (pregnancy)
+        "KSL-11": "https://www.youtube.com/watch?v=DIxmpWYlq5k",  # KSL Diseases/Illnesses (chronic conditions)
+        "KSL-12": "https://www.youtube.com/watch?v=rFcZlYmQ1tI",  # KSL Health Terms (pain severity)
+        "KSL-13": "https://www.youtube.com/watch?v=dsgUTfGudEE",  # KSL Greetings & Reception
+        "KSL-14": "https://www.youtube.com/watch?v=fUDIID0bbmk",  # Edu TV Kenya KSL Health & Hygiene (vitals)
+        "KSL-15": "https://www.youtube.com/watch?v=dsgUTfGudEE",  # KSL Reception & Polite Guidance
+        "KSL-16": "https://www.youtube.com/watch?v=wOz8tnHZhfo",  # KSL Doctor & Hospital
+        "KSL-17": "https://www.youtube.com/watch?v=CrUk8oOPUKM",  # KSL Greetings & Interpreter
+        "KSL-18": "https://www.youtube.com/watch?v=wOz8tnHZhfo",  # KSL Medicine & Pharmacy
+        "KSL-19": "https://www.youtube.com/watch?v=fUDIID0bbmk",  # Edu TV Kenya KSL Health & Testing
+        "KSL-20": "https://www.youtube.com/watch?v=dsgUTfGudEE",  # KSL Thank You / Completion
+    }
+
     for order, (kid, title, q_en, q_sw, gloss, kw, dur) in enumerate(KSL_PROMPTS_SEED, start=1):
         db.add(
             KslVideoPrompt(
@@ -281,7 +305,7 @@ def _seed(db: Session) -> None:
                 question_sw=q_sw,
                 ksl_gloss=gloss,
                 trigger_keywords=json.dumps(kw),
-                video_url=f"builtin://{kid.lower()}",
+                video_url=ksl_video_map.get(kid, "https://www.youtube.com/watch?v=rFcZlYmQ1tI"),
                 duration_sec=dur,
                 is_active=True,
                 sort_order=order,
